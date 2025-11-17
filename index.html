@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor ❤️</title>
+    <style>
+        body {
+            background-color: #F8C8DC; /* Rosa pastel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Para que ocupe toda la altura de la pantalla */
+            margin: 0;
+            padding: 20px;
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente un poco más divertida y personal */
+            text-align: center;
+            box-sizing: border-box; /* Incluir padding en el tamaño total */
+        }
+
+        /* --- Estilos de la Página 1 (El Botón) --- */
+        #pagina1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #pagina1 h1 {
+            color: #FF69B4; /* Rosa fuerte para el título */
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .heart-button {
+            background-color: transparent; /* Sin fondo */
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-size: 0; /* Para que el texto no afecte el tamaño del botón */
+            position: relative; /* Para el tooltip */
+        }
+
+        .heart-icon {
+            color: #FF69B4; /* Rosa fuerte para el corazón */
+            font-size: 100px; /* Tamaño del corazón */
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .heart-icon:hover {
+            transform: scale(1.1); /* Efecto al pasar el ratón */
+        }
+
+        .button-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white; /* Color del texto "Click" */
+            font-size: 24px;
+            font-weight: bold;
+            pointer-events: none; /* Para que no interfiera con el click del corazón */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Sombra para que se lea mejor */
+        }
+
+        /* --- Estilos de la Página 2 (El Video) --- */
+        #pagina2 {
+            display: none; /* <-- IMPORTANTE: Oculto por defecto */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        #pagina2 h1 {
+            color: #E74C3C; /* Rojo para el título */
+            margin-bottom: 25px;
+            font-size: 3em; /* Título más grande */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Sombra para el título */
+        }
+
+        #pagina2 iframe {
+            max-width: 90%; /* Que el video no se salga de la pantalla en móviles */
+            width: 560px; /* Ancho estándar para escritorio */
+            height: 315px; /* Altura estándar para escritorio */
+            border: 5px solid #FF69B4; /* Borde rosa alrededor del video */
+            border-radius: 10px; /* Bordes redondeados */
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra para el video */
+        }
+
+        .message-container {
+            background-color: rgba(255, 255, 255, 0.7); /* Fondo blanco semitransparente para el mensaje */
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 600px; /* Ancho máximo para el mensaje */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        #pagina2 p {
+            color: #E74C3C; /* Rojo para el mensaje */
+            font-size: 1.5em; /* Tamaño de letra grande */
+            line-height: 1.6; /* Espaciado entre líneas */
+            margin: 0; /* Eliminar margen predeterminado del párrafo */
+        }
+
+        .heart-emoji {
+            font-size: 2em;
+            margin-top: 15px;
+            display: block; /* Para que el corazón esté en su propia línea */
+        }
+
+        /* --- Ajustes para Móviles --- */
+        @media (max-width: 768px) {
+            #pagina2 h1 {
+                font-size: 2.2em;
+            }
+            #pagina2 iframe {
+                width: 100%; /* Ajuste a ancho completo en móviles */
+                height: 200px; /* Ajuste de altura */
+            }
+            #pagina2 p {
+                font-size: 1.2em;
+            }
+            .message-container {
+                padding: 15px;
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pagina1">
+        <h1>¡Tengo algo para ti!</h1>
+        <button class="heart-button" onclick="mostrarVideo()">
+            <span class="heart-icon">❤️</span>
+            <span class="button-text">Click</span>
+        </button>
+    </div>
+
+    <div id="pagina2">
+        <h1>Te amo mucho mi amor</h1>
+
+        <iframe src="https://streamable.com/e/o0x3hj" 
+          width="560" 
+          height="315" 
+          frameborder="0" 
+          allowfullscreen>
+        </iframe>
+
+        <div class="message-container">
+            <p>
+                Te amo mucho mi amor, gracias por estar conmigo y quedarte conmigo. <br>
+                Sé que peleamos pero aún me quedo y me quiero quedar contigo. <br>
+                Quiero que terminemos nuestras metas y progresemos. <br>
+                ¡SOS el amor de mi vida, la única persona con la que quiero estar hoy, mañana y en un futuro..! <br>
+                También quiero hacer las cosas bien amor.
+                <span class="heart-emoji">❤️</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function mostrarVideo() {
+            // Oculta la página 1 (el botón)
+            document.getElementById('pagina1').style.display = 'none';
+            
+            // Muestra la página 2 (el video y mensaje)
+            // Usamos 'flex' porque así lo definimos en el CSS
+            document.getElementById('pagina2').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
